@@ -4,7 +4,7 @@ id: slice-thrm-31856
 name: 4-Channel Thermocouple (MAX31856)
 summary: 4-channel multi-type thermocouple measurement slice using MAX31856.
 category: sensing
-status: concept
+status: development
 hardware:
   hw_gen_current: 3
   interface: SI1
