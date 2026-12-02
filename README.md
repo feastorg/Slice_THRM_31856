@@ -96,11 +96,20 @@ The MAX31856s run from +3V3 (U3, MIC5225-3.3, 150 mA). The Nano is 5 V.
 ### Qwiic (J1)
 
 J1 is a 3.3 V Qwiic port. Its supply pin is on +3V3 (U3), and U10
-(PCA9306) translates between it and the slice's 5 V I2C bus (A4/A5 and
-the bus connector). R33/R34 pull the 5 V side up to +5V and R31/R32 pull
-the Qwiic side up to +3V3. U10's EN and VREF2 are tied and held at +5V
-through R30 (200k), with C31 (100 pF) on VREF2, so the translator is
-always on.
+(PCA9306) translates between it and the slice's I2C bus (A4/A5 and
+the bus connector). R31/R32 pull the Qwiic side up to +3V3; U10's bus
+side takes its pull-up from the bus controller. U10's EN and VREF2 are
+tied and held at +5V through R30 (200k), with C31 (100 pF) on VREF2, so
+the translator is always on.
+
+R33 and R34, 4.7k pull-ups from the BREAD bus to +5V, are fitted DNP.
+The bus I2C level is not defined fleet-wide (bread-infra
+`spec/slice/slice-interface-1.md`, "Logic levels and pull-ups"). On the
+default stack, Loaf_x004 and a Raspberry Pi with no translation on the
+Loaf, the Pi's own pull-ups hold the bus at 3.3 V, and a 4.7k pull-up
+to +5V would lift the Pi's pins above 3.3 V. Four THRM slices fitted
+would also sink 3.9 mA at VOL 0.4 V, past the 3 mA limit (TI SCPS113O
+§9.1.1). Fit R33 and R34 only on a 5 V stack with no other pull-up.
 
 The Qwiic device's current comes from U3 (150 mA), which also feeds the
 four MAX31856s and U8.
