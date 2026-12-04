@@ -14004,7 +14004,7 @@
 		(path "/2a2186ac-bf62-43b0-8878-341a21d23fc5")
 		(sheetname "/")
 		(sheetfile "BREAD_Slice.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.227064 0.735)
@@ -17254,7 +17254,7 @@
 		(path "/95aecb0f-38c5-4ede-ada9-408895ec1d2d")
 		(sheetname "/")
 		(sheetfile "BREAD_Slice.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.227064 0.735)

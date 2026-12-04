@@ -24108,7 +24108,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "2a2186ac-bf62-43b0-8878-341a21d23fc5")
 		(property "Reference" "R33"
 			(at 383.54 139.7 90)
@@ -24296,7 +24296,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "95aecb0f-38c5-4ede-ada9-408895ec1d2d")
 		(property "Reference" "R34"
 			(at 391.16 139.7 90)
@@ -24475,7 +24475,18 @@
 		)
 		(uuid "4176e075-e543-4dc1-ba32-971948b83705")
 	)
-	(text "Qwiic (J1) on +3V3 through U10 PCA9306 (SO-8 footprint: NXP PCA9306D; TI makes no SO-8).\nSlot I2C (5 V, A4/A5, J2) on the 2 side, Qwiic (3.3 V) on the 1 side.\nSDA runs on the pins named SCL1/SCL2 (3/6) and SCL on SDA1/SDA2 (4/5): the two\nswitches are identical (TI SCPS113O 9.1.1), and this order routes both sides straight.\nEN tied to VREF2, 200k to +5V, C31 100 pF on VREF2 (SCPS113O 9.2.2.1).\nPull-ups 4.7k: R33/R34 to +5V, R31/R32 to +3V3 (SCPS113O 9.2.2.2)."
+	(text "R33/R34 DNP: +5V pull-ups would lift the Pi's 3.3 V bus;\nU10's 2 side takes its pull-up from the bus controller.\nFit only on a 5 V stack with no other pull-up (README)."
+		(exclude_from_sim no)
+		(at 342.9 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "1b939225-7fc4-4c09-8c3f-16f701b2cfbe")
+	)
+	(text "Qwiic (J1) on +3V3 through U10 PCA9306 (SO-8 footprint: NXP PCA9306D; TI makes no SO-8).\nSlot I2C (A4/A5, J2) on the 2 side, Qwiic (3.3 V) on the 1 side.\nSDA runs on the pins named SCL1/SCL2 (3/6) and SCL on SDA1/SDA2 (4/5): the two\nswitches are identical (TI SCPS113O 9.1.1), and this order routes both sides straight.\nEN tied to VREF2, 200k to +5V, C31 100 pF on VREF2 (SCPS113O 9.2.2.1).\nPull-ups 4.7k: R31/R32 to +3V3 (SCPS113O 9.2.2.2); R33/R34 to +5V, DNP."
 		(exclude_from_sim no)
 		(at 312.42 124.46 0)
 		(effects
