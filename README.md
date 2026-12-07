@@ -80,6 +80,12 @@ on the 0-5 V ADC and an asserted fault reads near 0 V.
 - D10 is the AVR's hardware SS pin; it is an output here (FAULT_SW), which
   keeps the SPI peripheral in master mode.
 
+### E-stop
+
+Bus pin 6 (E_STOP) reaches the Nano's D2 through R35 (1k). R36 (100k)
+pulls D2 low, so an open, unplugged or unseated line reads LOW (stop).
+There is no pull-up on the slice.
+
 ### 3.3 V domain and level shifting
 
 The MAX31856s run from +3V3 (U3, MIC5225-3.3, 150 mA). The Nano is 5 V.
