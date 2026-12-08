@@ -15597,6 +15597,17 @@
 				)
 			)
 		)
+		(property "MPN" "CC1206KRX7R9BB104"
+			(at 102.87 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "766a2e42-9241-46e8-ba83-c178ff8e0475")
 		)
@@ -15758,6 +15769,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 102.87 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C3216X5R1C226M160AB"
 			(at 102.87 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -16802,6 +16824,17 @@
 				)
 			)
 		)
+		(property "MPN" "DFE322520FD-4R7M=P2"
+			(at 102.87 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b8a5560a-5f47-4c19-ac07-1420cf44228a")
 		)
@@ -17281,6 +17314,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 125.73 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C3216X5R1C226M160AB"
 			(at 125.73 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -17774,6 +17818,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 22.86 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C3216X5R1E226M160AB"
 			(at 22.86 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -18652,7 +18707,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100n 50V X7R"
 			(at 328.93 191.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18686,6 +18741,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 331.47 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 331.47 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -18912,7 +18978,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100n 50V X7R"
 			(at 341.63 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18946,6 +19012,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 339.09 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 339.09 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -19212,6 +19289,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 353.06 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "44397a66-1359-472e-a9d8-a784080a85fd")
 		)
@@ -19390,6 +19478,17 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 360.68 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
 			(at 360.68 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19588,6 +19687,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 368.3 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b26990d9-8bfc-46ab-b48b-87859a72b1bf")
 		)
@@ -19766,6 +19876,17 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 375.92 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
 			(at 375.92 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21855,6 +21976,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 128.27 33.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "27eb0fc8-2686-47a2-bb9d-879a0341b450")
 		)
@@ -22190,7 +22322,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100n 50V X7R"
 			(at 326.39 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22224,6 +22356,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 323.85 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 323.85 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -22490,6 +22633,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 337.82 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a4c1ff14-0aef-4c9f-9ec3-c72222ffc55d")
 		)
@@ -22669,6 +22823,17 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 345.44 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
 			(at 345.44 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22868,6 +23033,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 353.06 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3ed5d531-3047-4558-899a-da455b8290cd")
 		)
@@ -23047,6 +23223,17 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 360.68 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
 			(at 360.68 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23250,6 +23437,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 58.42 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 58.42 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -24065,6 +24263,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-07200KL"
+			(at 358.14 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e5d00fe1-7ad5-41f7-a81c-b9e82915571a")
 		)
@@ -24243,6 +24452,17 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 365.76 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-074K7L"
 			(at 365.76 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24442,6 +24662,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-074K7L"
+			(at 373.38 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "dd10e305-e164-415a-9149-32b943a10410")
 		)
@@ -24631,6 +24862,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-074K7L"
+			(at 381.0 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cb88e5a9-585e-471c-9d3b-feab870e0dc4")
 		)
@@ -24809,6 +25051,17 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 388.62 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-074K7L"
 			(at 388.62 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25556,6 +25809,17 @@
 			)
 		)
 		(property "Description" "Series resistor on the bus e-stop line into the Nano"
+			(at 25.4 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
 			(at 25.4 128.27 0)
 			(hide yes)
 			(show_name no)
