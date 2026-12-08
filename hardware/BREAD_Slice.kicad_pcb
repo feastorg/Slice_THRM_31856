@@ -8,8 +8,8 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "4-Channel Thermocouple (MAX31856)")
-		(date "2026-11")
+		(title "SLC_THRM_31856 G3 r1")
+		(date "2026-12")
 		(rev "G3 r1")
 		(company "BREAD Slice")
 		(comment 1 "SLC_THRM_31856")
