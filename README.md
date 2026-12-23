@@ -83,10 +83,12 @@ the 0-5 V ADC and an asserted fault reads near 0 V.
 - Assembly: snap the JLC panel's rail off with J1 held, since a break-off tab
   sits in front of its mounting pad next to pin 4 (SCL). Solder D1 after the edge is sanded;
   the other tab reaches it.
-- Tested: no bench records.
+- Tested: no bench records, and the firmware has not run on a board. Its
+  decoding, channel order and fault handling have host tests against a model
+  of the converters (see Use).
 - Known issues:
-  [#3](https://github.com/feastorg/Slice_THRM_31856/issues/3) (firmware for
-  the four channels),
+  [#3](https://github.com/feastorg/Slice_THRM_31856/issues/3) (the firmware
+  does not answer on the slot I2C yet),
   [#8](https://github.com/feastorg/Slice_THRM_31856/issues/8) (leftovers
   after the core v1 move).
 
@@ -116,8 +118,35 @@ The MAX31856s run from +3V3 (U3, AP2112K-3.3). The Nano is 5 V.
 - U9 drives the Nano's MISO (D12) at all times: program the Nano over USB,
   not through an ICSP header plugged into the Nano.
 
-Firmware: none yet (`firmware/` is empty;
-[#3](https://github.com/feastorg/Slice_THRM_31856/issues/3)). It must read
-the e-stop (D2) with no internal pull-up, as
-[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board.
+### Firmware
+
+A PlatformIO project in `firmware/`. Build it with `pio run` there;
+`make -C test/host` runs its host tests, after `pio pkg install`. The
+thermocouple type of each channel is set at build time and is K by default, as
+is the 60 Hz filter; `platformio.ini` shows the flags for others.
+
+It clocks SPI at 1 MHz and prints one line per channel on serial, 115200 baud,
+every 500 ms:
+
+`CH1 tc:25.13 cj:24.50 sr:0x00 pin:0 ok`
+
+`tc` is the linearised temperature and `cj` the cold junction, in °C; `sr` is
+the fault register (data sheet, register 0Fh); `pin` is 1 while the converter
+pulls its FAULT line low, read through U2. `tc` is `nan` unless the line ends
+in `ok`:
+
+| Last word | Means |
+| --- | --- |
+| `ok` | a new conversion and no fault bit |
+| `fault` | `sr` is not 0, for example 0x01 for an open thermocouple |
+| `stale` | DRDY is high: no conversion since the last line |
+| `starting` | the first 1.85 s after the converter is configured, until its first open-circuit test has run |
+| `no-converter` | its configuration does not read back: missing, unpowered or SPI broken; it is configured again every 500 ms |
+
+The converter tests for an open thermocouple once every 16 conversions, so a
+wire that breaks later can go unreported for up to about 2 s.
+
+The status LED is blue for the first second, then green, or red while the
+e-stop (D2) is LOW. The board drives no outputs, so readings go on through a
+stop. The firmware does not join the slot I2C bus yet: the CRUMBS contracts
+have no thermocouple family, and the board has no address.
