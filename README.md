@@ -31,7 +31,7 @@ translates between it and the slice's I2C bus (A4/A5 and the bus connector).
 R31/R32 pull the Qwiic side up to +3V3; U10's bus side takes its pull-up from
 the bus controller. U10's EN and VREF2 are tied and held at +5V through R30
 (200k), with C31 (100 pF) on VREF2, so the translator is always on. The
-Qwiic device's current comes from U3 (MIC5225-3.3, 150 mA), which also feeds
+Qwiic device's current comes from U3 (AP2112K-3.3, 600 mA), which also feeds
 the four MAX31856s and U8.
 
 R33 and R34, 4.7k pull-ups from the BREAD bus to +5V, are fitted DNP. The
@@ -100,7 +100,7 @@ the 0-5 V ADC and an asserted fault reads near 0 V.
 
 ### 3.3 V domain and level shifting
 
-The MAX31856s run from +3V3 (U3, MIC5225-3.3, 150 mA). The Nano is 5 V.
+The MAX31856s run from +3V3 (U3, AP2112K-3.3, 600 mA). The Nano is 5 V.
 
 - U8 (74LVC245A, on +3V3) passes CS1-4, SCK and SDI from the Nano to the
   converters at 3.3 V. Its inputs accept 5 V.
