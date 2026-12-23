@@ -31,8 +31,10 @@ translates between it and the slice's I2C bus (A4/A5 and the bus connector).
 R31/R32 pull the Qwiic side up to +3V3; U10's bus side takes its pull-up from
 the bus controller. U10's EN and VREF2 are tied and held at +5V through R30
 (200k), with C31 (100 pF) on VREF2, so the translator is always on. The
-Qwiic device's current comes from U3 (AP2112K-3.3, 600 mA), which also feeds
-the four MAX31856s and U8.
+Qwiic device's current comes from U3 (AP2112K-3.3), which also feeds
+the four MAX31856s and U8. Keep the total on +3V3 under about 240 mA: U3 is
+rated 600 mA, but dropping 5 V to 3.3 V in SOT-23-5 (184 °C/W) takes it to
+125 °C there at 50 °C ambient.
 
 R33 and R34, 4.7k pull-ups from the BREAD bus to +5V, are fitted DNP. The
 bus I2C level is not defined fleet-wide (bread-infra
@@ -78,6 +80,9 @@ the 0-5 V ADC and an asserted fault reads near 0 V.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / 4-Channel
   Thermocouple (MAX31856) / SLC_THRM_31856 / G3 r1 11-2026".
+- Assembly: snap the JLC panel's rail off with J1 held, since a break-off tab
+  sits in front of its left mounting pad. Solder D1 after the edge is sanded;
+  the other tab reaches it.
 - Tested: no bench records.
 - Known issues:
   [#3](https://github.com/feastorg/Slice_THRM_31856/issues/3) (firmware for
@@ -100,7 +105,7 @@ the 0-5 V ADC and an asserted fault reads near 0 V.
 
 ### 3.3 V domain and level shifting
 
-The MAX31856s run from +3V3 (U3, AP2112K-3.3, 600 mA). The Nano is 5 V.
+The MAX31856s run from +3V3 (U3, AP2112K-3.3). The Nano is 5 V.
 
 - U8 (74LVC245A, on +3V3) passes CS1-4, SCK and SDI from the Nano to the
   converters at 3.3 V. Its inputs accept 5 V.

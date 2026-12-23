@@ -4514,7 +4514,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "hand"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7341,7 +7341,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C149504"
+		(property "LCSC" "hand"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
