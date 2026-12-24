@@ -67,7 +67,7 @@ R34 only on a 5 V stack with no other pull-up.
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | E_STOP | E-stop input, LOW = stop; bus pin 6 through R35 (1k), R36 (100k) pulls D2 low, so an open, unplugged or unseated line reads stop; no pull-up on the slice |
+| D2 | ESTOP_D2 | E-stop input, LOW = stop; bus pin 6 through R35 (1k), the buffer U11 and R39 (1k). R36 (100k) pulls U11's input low, so an open, unplugged or unseated line reads stop; no pull-up on the slice |
 | D3 | INT | bus pin 7 |
 | D4 | SYNC | bus pin 8 |
 | D5 | LED | WS2812B status LED |
@@ -99,7 +99,7 @@ the 0-5 V ADC and an asserted fault reads near 0 V.
 - Built: not yet built. The silkscreen title reads "BREAD Slice / 4-Channel
   Thermocouple (MAX31856) / SLC_THRM_31856 / G3 r1 11-2026".
 - Assembly: JLC places the back side only. Solder by hand, front: A1, D1, J2,
-  J4-J7, R35, R36 and U2. U2's pin 1 is at the triangle and the "1", at the corner nearest J7.
+  J4-J7 and U2. U2's pin 1 is at the triangle and the "1", at the corner nearest J7.
   Snap the JLC panel's rail off with J1 held, since a break-off tab
   sits in front of its mounting pad next to pin 4 (SCL). Solder D1 after the edge is sanded;
   the other tab reaches it.
@@ -113,6 +113,11 @@ the 0-5 V ADC and an asserted fault reads near 0 V.
   after the core v1 move).
 
 ## Use
+
+The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about 6.7 V (7.4 V at
+most), so it stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an
+unpowered Loaf: do not plug USB into a Slice there. Unplug it before you switch the Loaf off: other
+Slices may lack this protection.
 
 ### SPI
 
@@ -194,6 +199,11 @@ and `cj` shows the corrected value. If an offset is already set, add the new one
 
 The converter tests for an open thermocouple once every 16 conversions, so a
 wire that breaks later can go unreported for up to about 2 s.
+
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U11 keeps such
+a sketch from holding the other Slices at run, but this Slice would no longer see a stop. Do not run
+example sketches that use pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
 
 The status LED is blue for the first second, then green, or red while the
 e-stop (D2) is LOW. The board drives no outputs, so readings go on through a

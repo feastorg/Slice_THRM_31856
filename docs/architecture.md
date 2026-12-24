@@ -22,11 +22,12 @@ U2 (CD74HC4053).
 
 ## Supplies
 
-- +12V from the bus to +5V: U1 (AP63205), for the Nano, U2, U9, U10 and D1.
+- +12V from the bus to +5V: U1 (AP63205), for the Nano, U2, U9, U10, U11 and D1.
 - +5V to +3V3: U3 (AP2112K-3.3), for the converters, U8 and the Qwiic port.
 
 ## Bus
 
 I2C (A4, A5) goes to the bus socket J2 directly and to the Qwiic port J1
-through U10 (PCA9306). The bus e-stop line reaches D2; the board drives no
-outputs, so a stop only turns the LED red.
+through U10 (PCA9306). The bus e-stop line reaches D2 through the buffer U11
+(74LVC1G17), so a sketch cannot drive the line. The board drives no outputs, so
+a stop only turns the LED red.
