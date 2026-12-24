@@ -108,7 +108,7 @@ int main()
     CHECK(hostMode[10] == OUTPUT);
     for (int p = 6; p <= 9; p++)
         CHECK(hostMode[p] == OUTPUT && hostLevel[p] == HIGH);
-    CHECK(hostWdtOn);
+    CHECK(hostWdtWentOff && hostWdtOn);
     CHECK(SPI.last.mode == SPI_MODE1 && SPI.last.clock <= 2000000);
     CHECK(!notchChangedRunning);
     for (const Chip &c : chip)

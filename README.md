@@ -143,6 +143,11 @@ in `ok`:
 | `starting` | the first 1.85 s after the converter is configured, until its first open-circuit test has run |
 | `no-converter` | its configuration does not read back: missing, unpowered or SPI broken; it is configured again every 500 ms |
 
+A 1 s hardware watchdog resets the Nano if the loop hangs. It works with the "New
+Bootloader" (optiboot) and with no bootloader. With the old one (ATmegaBOOT) the
+Nano may keep resetting before it reaches the firmware, until its power is cycled:
+I read that in the bootloader's source and have not tested it.
+
 The converter tests for an open thermocouple once every 16 conversions, so a
 wire that breaks later can go unreported for up to about 2 s.
 
