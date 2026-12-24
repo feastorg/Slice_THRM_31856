@@ -1,36 +1,26 @@
 ---
 title: "Testing Instructions"
-description: "Hardware and firmware testing checklist and procedures."
+description: "Firmware host tests and the first bench checks for the MAX31856 slice."
 ---
 
-Testing procedures for this Slice. Covers manual validation and optional automated checks.
+No board has been built, so there are no bench records yet.
 
-## ✅ Hardware Checklist
+## Firmware, without a board
 
-- [ ] Visual inspection (solder joints, polarity, orientation)
-- [ ] No shorts across power rails
-- [ ] All headers and connectors populated
+In `firmware/`: `pio run` builds it, and `make -C test/host` runs the host
+tests after `pio pkg install`. CI runs both.
 
-## ⚡ Power-On Verification
+## First board
 
-1. Apply logic power (e.g., 5V).
-2. Confirm LED heartbeat (if present).
-3. Measure voltage rails at test points.
-
-## 📟 Functional Tests
-
-| Test        | Method                            | Expected Result                     |
-| ----------- | --------------------------------- | ----------------------------------- |
-| UART output | Connect USB-Serial, open terminal | Data output at expected baud rate   |
-| Input test  | Drive digital/PWM input           | MCU registers or reacts accordingly |
-| Output test | Scope or multimeter at output pin | Output toggles or changes as coded  |
-
-## 🔁 Firmware Regression (if present)
-
-```bash
-pio run -t test
-```
-
-## 📷 Test Setup
-
-<!-- insert annotated image of bench setup under docs/assets/ and insert here -->
+1. Before power: no short from +12V, +5V or +3V3 to GND.
+2. On 12 V, read +5V and +3V3.
+3. Load the firmware and open serial at 115200 baud. With nothing wired, each
+   line ends in `fault` with bit 0 of `sr` set (open), after `starting`.
+4. Join T+ and T- with a short copper wire at each terminal in turn. That
+   channel alone ends in `ok`, with `tc` close to `cj`. This also checks the
+   channel order.
+5. Fit an insulated probe of the type the firmware is built for. Ice water
+   reads about 0 °C and boiling water about 100 °C at sea level. A reading that
+   falls as the probe warms means T+ and T- are swapped.
+6. Compare channel 3 with the others: U6 sits closest to the Nano, 16.65 mm
+   away.

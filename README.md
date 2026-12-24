@@ -14,7 +14,7 @@ from a 3.3 V rail; level buffers translate between them and the 5 V Nano.
 
 Four 3.5 mm screw terminals on the front edge, top to bottom, then the Qwiic
 port. The silkscreen marks T+ and T− beside each. Pin 1, the lower pin, is
-T+ here; on Slice_THRM_31855 and Slice_RLHT pin 1 is T−, so go by the marks
+T+, as on Slice_THRM_31855; on Slice_RLHT pin 1 is T−, so go by the marks
 when moving a cable between them.
 
 | Ref | Label on the board | What it carries |
@@ -26,6 +26,17 @@ when moving a cable between them.
 | J1 | Qwiic 3.3 V (back silk) | pin 1 GND, pin 2 +3V3, pin 3 SDA, pin 4 SCL |
 
 J2 is the bus socket.
+
+**Use insulated (ungrounded) junctions only**, unless the slice's supply and
+the Nano's USB are both isolated from the probe's ground. The MAX31856 holds
+T− at 0.735 V through 2 kΩ (its BIAS pin). A grounded probe pulls T− to 0 V,
+and the 0.37 mA that then flows in the T− lead makes a type K channel read
+about 9 °C low for each ohm of that lead. Expect no fault bit.
+
+**A shorted pair is not a fault either.** If T+ and T− touch in the cable or
+at the terminal, the channel reads the temperature at that point and the line
+still ends in `ok`. A `tc` that stays near `cj` while the probe is hot is a
+short.
 
 J1 is a 3.3 V Qwiic port. Its supply pin is on +3V3 (U3), and U10 (PCA9306)
 translates between it and the slice's I2C bus (A4/A5 and the bus connector).
@@ -81,7 +92,9 @@ the 0-5 V ADC and an asserted fault reads near 0 V.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / 4-Channel
   Thermocouple (MAX31856) / SLC_THRM_31856 / G3 r1 11-2026".
-- Assembly: snap the JLC panel's rail off with J1 held, since a break-off tab
+- Assembly: JLC places the back side only. Solder by hand, front: A1, D1, J2,
+  J4-J7, R35, R36 and U2.
+  Snap the JLC panel's rail off with J1 held, since a break-off tab
   sits in front of its mounting pad next to pin 4 (SCL). Solder D1 after the edge is sanded;
   the other tab reaches it.
 - Tested: no bench records, and the firmware has not run on a board. Its
