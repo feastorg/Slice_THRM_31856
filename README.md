@@ -13,15 +13,16 @@ from a 3.3 V rail; level buffers translate between them and the 5 V Nano.
 ## Connections
 
 Four 3.5 mm screw terminals on the front edge, top to bottom, then the Qwiic
-port. The terminals carry no label or polarity mark on the silkscreen; pin 1
-is the lower pin of each.
+port. The silkscreen marks T+ and T− beside each. Pin 1, the lower pin, is
+T+ here; on Slice_THRM_31855 and Slice_RLHT pin 1 is T−, so go by the marks
+when moving a cable between them.
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J4 | none | channel 1 (U4): pin 1 T+, pin 2 T− |
-| J5 | none | channel 2 (U5): pin 1 T+, pin 2 T− |
-| J6 | none | channel 3 (U6): pin 1 T+, pin 2 T− |
-| J7 | none | channel 4 (U7): pin 1 T+, pin 2 T− |
+| J4 | T1+ / T1- | channel 1 (U4): pin 1 T+, pin 2 T− |
+| J5 | T2+ / T2- | channel 2 (U5): pin 1 T+, pin 2 T− |
+| J6 | T3+ / T3- | channel 3 (U6): pin 1 T+, pin 2 T− |
+| J7 | T4+ / T4- | channel 4 (U7): pin 1 T+, pin 2 T− |
 | J1 | Qwiic 3.3 V (back silk) | pin 1 GND, pin 2 +3V3, pin 3 SDA, pin 4 SCL |
 
 J2 is the bus socket.
