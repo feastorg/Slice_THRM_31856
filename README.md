@@ -188,7 +188,7 @@ model's figure, not a measurement. Check each channel in
 ice water after 30 minutes in the closed case, with the Qwiic load connected. Then build
 with minus the difference, in steps of 1/16 °C: a channel that reads 1.5 °C in ice water
 gets -24. `-DCJ_OFFSETS=0,0,-24,-24` sets channels 3 and 4. The range is -128 to 127,
-and `cj` shows the corrected value.
+and `cj` shows the corrected value. If an offset is already set, add the new one to it.
 
 ### Faults and limits
 
