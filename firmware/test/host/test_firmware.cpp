@@ -1,6 +1,7 @@
 // The firmware against four model converters on the board's pins.
 #include <Arduino.h>
 #include "check.h"
+#define CJ_OFFSETS 0, 16, -24, -128
 #include "../../src/main.cpp"
 
 struct Chip
@@ -113,6 +114,9 @@ int main()
     CHECK(!notchChangedRunning);
     for (const Chip &c : chip)
         CHECK(c.reg[0] == 0x90 && c.reg[1] == 3 && c.reg[2] == 0xFC);
+    // Two's complement, 1/16 °C per LSB.
+    CHECK(chip[0].reg[9] == 0x00 && chip[1].reg[9] == 0x10);
+    CHECK(chip[2].reg[9] == 0xE8 && chip[3].reg[9] == 0x80);
 
     // No temperature until an open-circuit test has run.
     scan();
@@ -156,6 +160,15 @@ int main()
     scan();
     CHECK(printed("CH1 tc:25.00"));
     CHECK(printed("CH4 tc:25.00"));
+
+    // A lost cold-junction offset is not printed over: the converter is set up again.
+    chip[2].reg[9] = 0;
+    scan();
+    CHECK(printed("CH3 tc:nan cj:nan sr:0x00 pin:0 no-converter\r\n"));
+    CHECK(chip[2].reg[9] == 0xE8);
+    run(2000);
+    scan();
+    CHECK(printed("CH3 tc:-1.00"));
 
     // SDO stuck high.
     stuckHigh = true;
