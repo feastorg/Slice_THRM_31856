@@ -11460,7 +11460,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u 16V X5R"
+		(property "Value" "22u 25V X5R"
 			(at 0 -1.85 180)
 			(layer "B.Fab")
 			(uuid "f7656ada-900a-4922-9084-893101d87682")
@@ -13618,7 +13618,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u 16V X5R"
+		(property "Value" "22u 25V X5R"
 			(at 0 -1.85 180)
 			(layer "B.Fab")
 			(uuid "63aae40e-97fb-46fa-966e-d22b1f2bb78a")
@@ -22626,6 +22626,102 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "4260f0a8-ef1b-41f3-bf98-9e2ac46a984a")
+	)
+	(gr_text "T1+"
+		(at 181.9 61.52 0)
+		(layer "F.SilkS")
+		(uuid "a8da14d7-e75f-57a5-ad71-4b54d01142e0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.18)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "T1-"
+		(at 181.9 58.02 0)
+		(layer "F.SilkS")
+		(uuid "85cbafe9-30ba-5f6c-9f88-bdaddbd9e141")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.18)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "T2+"
+		(at 181.9 79.32 0)
+		(layer "F.SilkS")
+		(uuid "23386f37-aca1-5ac1-98ec-1cd795351543")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.18)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "T2-"
+		(at 181.9 75.82 0)
+		(layer "F.SilkS")
+		(uuid "d49d4c3f-47d3-5de4-acf4-9d46123e6866")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.18)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "T3+"
+		(at 181.9 97.12 0)
+		(layer "F.SilkS")
+		(uuid "c456b706-057f-5c18-b738-5f875644ddca")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.18)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "T3-"
+		(at 181.9 93.62 0)
+		(layer "F.SilkS")
+		(uuid "0c2c496f-10c5-5772-81ad-14463e9382fe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.18)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "T4+"
+		(at 181.9 114.92 0)
+		(layer "F.SilkS")
+		(uuid "bb72dc04-4911-5d8e-8a1c-d20539ae292d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.18)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "T4-"
+		(at 181.9 111.42 0)
+		(layer "F.SilkS")
+		(uuid "2320ead1-404a-50e9-b366-4a9fefc31b23")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.18)
+			)
+			(justify right)
+		)
 	)
 	(gr_text "${SOURCE_STAMP}"
 		(at 156.85 51 0)
