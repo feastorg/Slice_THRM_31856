@@ -22,6 +22,12 @@ hardware:
   mcu:
     form_factor: nano
   core: v1
+  heights:
+    J4: 8.6
+    J5: 8.6
+    J6: 8.6
+    J7: 8.6
+    U2: 5.08
   legend:
     name: '31856'
 interfaces:
