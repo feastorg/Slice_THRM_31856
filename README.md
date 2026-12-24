@@ -33,6 +33,10 @@ T− at 0.735 V through 2 kΩ (its BIAS pin). A grounded probe pulls T− to 0 V
 and the 0.37 mA that then flows in the T− lead makes a type K channel read
 about 9 °C low for each ohm of that lead. Expect no fault bit.
 
+**In a tank, a grounded junction or a bare bead joins the water to the Loaf's ground,**
+as the probes of AQPH, AQOR, AQEC and AQDO do. Current through the water then upsets
+their readings. Use insulated junctions there.
+
 **A shorted pair is not a fault either.** If T+ and T− touch in the cable or
 at the terminal, the channel reads the temperature at that point and the line
 still ends in `ok`. A `tc` that stays near `cj` while the probe is hot is a
@@ -168,4 +172,5 @@ wire that breaks later can go unreported for up to about 2 s.
 The status LED is blue for the first second, then green, or red while the
 e-stop (D2) is LOW. The board drives no outputs, so readings go on through a
 stop. The firmware does not join the slot I2C bus yet: the CRUMBS contracts
-have no thermocouple family, and the board has no address.
+have no thermocouple family, and the board has no address. So a Loaf's controller
+cannot read it: the temperatures come over the Nano's USB only.
