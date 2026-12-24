@@ -114,6 +114,11 @@ the 0-5 V ADC and an asserted fault reads near 0 V.
 
 ## Use
 
+The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about 6.7 V (7.4 V at
+most), so it stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an
+unpowered Loaf: do not plug USB into a Slice there. Unplug it before you switch the Loaf off: other
+Slices may lack this protection.
+
 ### SPI
 
 - Shared SCK (D13), SDI/MOSI (D11), SDO/MISO (D12); one CS per channel.
