@@ -9,6 +9,7 @@ enum : uint8_t
     REG_CR0 = 0x00,
     REG_CR1 = 0x01,
     REG_MASK = 0x02,
+    REG_CJTO = 0x09,
     REG_CJTH = 0x0A,
     REG_LTCBH = 0x0C,
     REG_SR = 0x0F,

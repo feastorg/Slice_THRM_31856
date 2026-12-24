@@ -22,5 +22,8 @@ tests after `pio pkg install`. CI runs both.
 5. Fit an insulated probe of the type the firmware is built for. Ice water
    reads about 0 °C and boiling water about 100 °C at sea level. A reading that
    falls as the probe warms means T+ and T- are swapped.
-6. Compare channels 3 and 4 with the others: U6 and U7 sit closest to the Nano,
-   both 16.65 mm away.
+6. After 30 minutes in the closed case, with the Qwiic load connected, read each channel
+   in ice water and set `CJ_OFFSETS` from it
+   ([README](https://github.com/feastorg/Slice_THRM_31856#accuracy)). Expect the most
+   on channels 3 and 4: U6 and U7 sit closest to the Nano, both 16.65 mm away. The
+   short of step 4 cannot show this: `tc` follows `cj`.

@@ -16,6 +16,10 @@
 #ifndef TC_TYPES
 #define TC_TYPES TC_K, TC_K, TC_K, TC_K
 #endif
+// Added to each channel's cold junction, in 1/16 °C.
+#ifndef CJ_OFFSETS
+#define CJ_OFFSETS 0, 0, 0, 0
+#endif
 #ifdef MAINS_50HZ
 static const uint8_t NOTCH = CR0_50HZ;
 #else
@@ -25,6 +29,8 @@ static const uint8_t NOTCH = 0;
 static const uint8_t CHANNELS = 4;
 static const uint8_t TC_TYPE[] = {TC_TYPES};
 static_assert(sizeof TC_TYPE == CHANNELS, "TC_TYPES needs one type per channel");
+static const int8_t CJ_OFFSET[] = {CJ_OFFSETS};
+static_assert(sizeof CJ_OFFSET == CHANNELS, "CJ_OFFSETS needs one offset per channel");
 static const uint8_t CS_PIN[CHANNELS] = {6, 7, 8, 9};
 static const uint8_t DRDY_PIN[CHANNELS] = {A3, A2, A1, A0};
 static const uint8_t ESTOP_PIN = 2;
@@ -90,6 +96,7 @@ static void configure(uint8_t ch)
     writeReg(ch, REG_CR0, NOTCH);
     writeReg(ch, REG_CR1, TC_TYPE[ch]);
     writeReg(ch, REG_MASK, MASK_OPEN_OVUV);
+    writeReg(ch, REG_CJTO, CJ_OFFSET[ch]);
     writeReg(ch, REG_CR0, CR0_RUN | NOTCH);
     starting[ch] = true;
     startedMs[ch] = millis();
@@ -100,7 +107,8 @@ static void readChannel(uint8_t ch)
     const bool fresh = digitalRead(DRDY_PIN[ch]) == LOW;
     uint8_t regs[REG_COUNT];
     readRegs(ch, regs);
-    if (!max31856Configured(regs, CR0_RUN | NOTCH, TC_TYPE[ch]))
+    if (!max31856Configured(regs, CR0_RUN | NOTCH, TC_TYPE[ch]) ||
+        (int8_t)regs[REG_CJTO] != CJ_OFFSET[ch])
     {
         reading[ch] = {NAN, NAN, 0, NO_CONVERTER};
         configure(ch);

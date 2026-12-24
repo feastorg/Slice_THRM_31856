@@ -42,6 +42,8 @@ at the terminal, the channel reads the temperature at that point and the line
 still ends in `ok`. A `tc` that stays near `cj` while the probe is hot is a
 short.
 
+**Swapped T+ and T− are not a fault either.** `tc` then falls as the probe warms.
+
 J1 is a 3.3 V Qwiic port. Its supply pin is on +3V3 (U3), and U10 (PCA9306)
 translates between it and the slice's I2C bus (A4/A5 and the bus connector).
 R31/R32 pull the Qwiic side up to +3V3; U10's bus side takes its pull-up from
@@ -165,6 +167,30 @@ A 1 s hardware watchdog resets the Nano if the loop hangs. It works with the "Ne
 Bootloader" (optiboot) and with no bootloader. With the old one (ATmegaBOOT) the
 Nano may keep resetting before it reaches the firmware, until its power is cycled:
 I read that in the bootloader's source and have not tested it.
+
+### Accuracy
+
+Worst case for type K at 500 °C, from the data sheet's limits (19-7534 Rev 0, p. 3-4):
+
+| Source | Chip at 25 °C | Chip at -20 to 85 °C |
+| --- | --- | --- |
+| Gain and nonlinearity (0.05 % or 0.15 % of 78.125 mV) | ±0.92 °C | ±2.75 °C |
+| Offset | ±0.18 °C | ±0.27 °C |
+| Cold-junction sensor (±0.7 °C there) | ±0.67 °C | ±0.67 °C |
+| Linearisation | ±0.13 °C | ±0.13 °C |
+| **Sum** | **±1.9 °C** | **±3.8 °C** |
+
+The probe's own tolerance comes on top.
+
+**The converters are warmer than their terminals, so readings are high,** by an estimated
+0.5 to 2.5 °C: more on the lower channels and with a load on the Qwiic port. It is a heat
+model's figure, not a measurement. Check each channel in
+ice water after 30 minutes in the closed case, with the Qwiic load connected. Then build
+with minus the difference, in steps of 1/16 °C: a channel that reads 1.5 °C in ice water
+gets -24. `-DCJ_OFFSETS=0,0,-24,-24` sets channels 3 and 4. The range is -128 to 127,
+and `cj` shows the corrected value.
+
+### Faults and limits
 
 The converter tests for an open thermocouple once every 16 conversions, so a
 wire that breaks later can go unreported for up to about 2 s.
