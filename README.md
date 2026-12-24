@@ -195,6 +195,11 @@ and `cj` shows the corrected value. If an offset is already set, add the new one
 The converter tests for an open thermocouple once every 16 conversions, so a
 wire that breaks later can go unreported for up to about 2 s.
 
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
+Slice that drives it high keeps every Slice running. Do not run example sketches that use
+pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
+
 The status LED is blue for the first second, then green, or red while the
 e-stop (D2) is LOW. The board drives no outputs, so readings go on through a
 stop. The firmware does not join the slot I2C bus yet: the CRUMBS contracts
