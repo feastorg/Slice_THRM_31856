@@ -93,7 +93,7 @@ the 0-5 V ADC and an asserted fault reads near 0 V.
 - Built: not yet built. The silkscreen title reads "BREAD Slice / 4-Channel
   Thermocouple (MAX31856) / SLC_THRM_31856 / G3 r1 11-2026".
 - Assembly: JLC places the back side only. Solder by hand, front: A1, D1, J2,
-  J4-J7, R35, R36 and U2.
+  J4-J7, R35, R36 and U2. U2's pin 1 is at the triangle and the "1", at the corner nearest J7.
   Snap the JLC panel's rail off with J1 held, since a break-off tab
   sits in front of its mounting pad next to pin 4 (SCL). Solder D1 after the edge is sanded;
   the other tab reaches it.
