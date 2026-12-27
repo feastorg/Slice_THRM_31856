@@ -14,8 +14,8 @@ The board is not built, so nothing has been measured. Values marked "calculated"
   [e-stop chain](https://github.com/feastorg/Loaf_x004/blob/main/docs/controller-wiring/index.md#e-stop).
   The chain's 5 V comes from a Pi, a USB charger or the second bench supply, minus to the Loaf's GND. For
   steps 9 and 10: a type K probe with an insulated junction. A cheap one will do.
-- **Nothing here gets hot or moves:** the board has no outputs. What you can destroy is the board, with a
-  reversed supply.
+- **Nothing on the board gets hot or moves:** the board has no outputs. What you can destroy is the board,
+  with a reversed supply.
 - **"Switch on"** means: the Loaf's 12 V, then USB. **"Switch off"** means: USB out, the 12 V off, then wait
   until the Nano's 5V pin reads below 1 V.
 - **If something smokes or gets hot: the 12 V first, at the supply's output switch, then USB.**
@@ -83,11 +83,13 @@ The board is not built, so nothing has been measured. Values marked "calculated"
 9. Switch off. The probe on J4, its plus on T1+ (the lower screw), its minus on T1−. Switch on, and warm the
    tip in your hand: the reading rises. If it falls, swap the two wires. Then the tip in stirred ice water:
    −4 to 7 °C, and in boiling water at sea level: 95 to 107 °C (calculated, for a probe of ±2.5 °C). If not:
-   try another probe, then look at that converter.
-10. The correction in the [README](../README.md#accuracy). Switch off, plug the Qwiic device you will use
-    into J1 (3.3 V only), and put the Slice in the closed case. After 30 minutes switched on, read `tc` in
-    ice water on each channel in turn, and write the four values down. The most is likely on channels 3 and
-    4, nearest the Nano. If a value is outside −4 to 7 °C: check that terminal and converter.
+   try another probe, then look at that converter. Boiling water scalds. Keep it below and away from the
+   board, and let the probe's cable hang lower than the terminal.
+10. The correction in the [README](../README.md#accuracy). Switch off, plug the Qwiic device into J1 (3.3 V
+    only) if you will use one, and put the Slice in the closed case. After 30 minutes switched on, read `tc`
+    in ice water on each channel in turn, and write the four values down. The most is likely on channels 3
+    and 4, nearest the Nano. If a value is outside −4 to 7 °C: around 50 °C means swapped wires, the
+    temperature of the room a short in the cable. Else check that terminal and converter.
     - Then set `CJ_OFFSETS` from them as the README says, upload, wait another 30 minutes in the closed
       case, and read the ice water again: each channel within 1 °C of 0 °C. If not: work the offset out
       again, with its sign.
