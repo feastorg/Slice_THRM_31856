@@ -54,14 +54,12 @@ the four MAX31856s and U8. Keep the total on +3V3 under about 240 mA. U3 is
 rated 600 mA, but at 240 mA, dropping 5 V to 3.3 V in SOT-23-5 (184 °C/W)
 already takes it to 125 °C at 50 °C ambient.
 
-R33 and R34, 4.7k pull-ups from the BREAD bus to +5V, are fitted DNP. The
-bus I2C level is not defined fleet-wide (bread-infra
-`spec/slice/slice-interface-1.md`, "Logic levels and pull-ups"). On the
-default stack, Loaf_x004 and a Raspberry Pi with no translation on the Loaf,
-the Pi's own pull-ups hold the bus at 3.3 V, and a 4.7k pull-up to +5V would
-lift the Pi's pins above 3.3 V. Four THRM slices fitted would also sink
-3.9 mA at VOL 0.4 V, past the 3 mA limit (TI SCPS113O §9.1.1). Fit R33 and
-R34 only on a 5 V stack with no other pull-up.
+R33 and R34, 4.7k pull-ups from the BREAD bus to +5V, are fitted DNP. **Leave
+them out.** The slot bus runs at 5 V behind a level shifter, and its pull-ups
+are on the controller's side (SI1,
+[Logic levels and pull-ups](https://github.com/feastorg/bread-infra/blob/main/spec/slice/slice-interface-1.md#logic-levels-and-pull-ups)).
+Four THRM slices with them fitted would sink 3.9 mA at VOL 0.4 V, past the 3 mA
+limit (TI SCPS113O §9.1.1).
 
 ## Nano pin map
 
