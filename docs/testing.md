@@ -90,9 +90,10 @@ The board is not built, so nothing has been measured. Values marked "calculated"
     in ice water on each channel in turn, and write the four values down. The most is likely on channels 3
     and 4, nearest the Nano. If a value is outside −4 to 7 °C: around 50 °C means swapped wires, the
     temperature of the room a short in the cable. Else check that terminal and converter.
-    - Then set `CJ_OFFSETS` from them as the README says, upload, wait another 30 minutes in the closed
-      case, and read the ice water again: each channel within 1 °C of 0 °C. If not: work the offset out
-      again, with its sign.
+    - The offset corrects this probe and the channel together. Use the probe that will stay on the channel,
+      or measure again when you change it. Then set `CJ_OFFSETS` from them as the README says, upload, wait
+      another 30 minutes in the closed case, and read the ice water again: each channel within 1 °C of 0 °C.
+      If not: work the offset out again, with its sign.
 
 **A board that passes this page is still not ready for a grounded probe or a bare bead on metal: they read
 wrong, and no fault shows.** The Loaf's controller cannot read it either: the firmware does not use the bus
